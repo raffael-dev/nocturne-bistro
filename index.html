@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOCTURNE | Midnight Gothic Bistro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 1. Top Info Bar (Lokasi Ghoib & Kontak VIP) -->
+    <div class="top-bar">
+        <span>📍 Gerbang Dimensi IV, Lorong Bawah Tanah Blok-X (Buka 00:00 - 04:00)</span>
+        <span>📞 VIP Summon: +62 666-0000-8899 | @nocturne.dimensi4</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="brand">NOCTURNE <span>// 00:00</span></div>
+        <div class="nav-links">
+            <a href="#menu">Menu</a>
+            <a href="#checkout">VIP Table</a>
+        </div>
+        <div class="cart-status">
+            Pesanan: <span id="cart-count">0</span> item | 
+            <strong>Rp <span id="cart-total">0</span></strong>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <p class="subtitle">OPEN ONLY AFTER MIDNIGHT • DIMENSI IV</p>
+        <h1>GOTHIC NIGHTCLUB &<br>ASTRAL DINING</h1>
+        <p class="tagline">
+            Hidangan dan ramuan eksklusif untuk jiwa-jiwa yang menolak tidur. 
+            Pesan sekarang sebelum gerbang dimensi menutup saat fajar.
+        </p>
+        <a href="#menu" class="btn-crimson">Jelajahi Menu Malam Ini</a>
+    </header>
+
+    <!-- Menu Section dengan Tombol Next Slide / Kategori -->
+    <section id="menu">
+        <h2>SIGNATURE MIDNIGHT MENU</h2>
+                <!-- Kotak Pencarian Live Menu -->
+        <div class="search-box">
+            <input type="text" id="search-input" onkeyup="cariMenu()" placeholder="🔍 Cari hidangan, ramuan, atau dessert...">
+        </div>
+
+
+        <!-- Tombol Navigasi Slide Kategori -->
+        <div class="slide-controls">
+            <button id="btn-makanan" class="tab-btn active" onclick="gantiSlide('makanan')">
+                01. Hidangan Utama
+            </button>
+            <button id="btn-minuman" class="tab-btn" onclick="gantiSlide('minuman')">
+                02. Minuman & Elixir 
+            </button>
+            <button id="btn-dessert" class="tab-btn" onclick="gantiSlide('dessert')">
+                03. Midnight Dessert →
+        </button>
+
+        </div>
+
+        <!-- SLIDE 1: MAKANAN (Muncul duluan) -->
+        <div id="slide-makanan" class="menu-grid">
+
+            <div class="menu-card">
+                <img src="images/bibimbap.jpg" alt="Crimson Wagyu Bibimbap" class="menu-img">
+                <span class="tag">SIGNATURE</span>
+                <h3>Crimson Wagyu Bibimbap</h3>
+                <p>Mangkuk batu hitam berisi nasi hangat, irisan daging panggang, sayuran segar, dan telur mata sapi.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 65.000</span>
+                    <button onclick="tambahKeKeranjang('Crimson Wagyu Bibimbap', 65000)">+ Pesan</button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/ramen.jpg" alt="Obsidian Midnight Ramen" class="menu-img">
+                <span class="tag">BEST SELLER</span>
+                <h3>Obsidian Midnight Ramen</h3>
+                <p>Mie kenyal dengan kaldu hitam gurih yang dimasak perlahan di tengah pekatnya malam.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 58.000</span>
+                    <button onclick="tambahKeKeranjang('Obsidian Midnight Ramen', 58000)">+ Pesan</button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/tonkotsu-ramen.jpg" alt="Astral Tonkotsu Ramen" class="menu-img">
+                <span class="tag">FORBIDDEN</span>
+                <h3>Astral Tonkotsu Ramen</h3>
+                <p>Kaldu tulang pekat berlapis chashu panggang, telur setengah matang, dan nori aromatik.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 62.000</span>
+                    <button onclick="tambahKeKeranjang('Astral Tonkotsu Ramen', 62000)">+ Pesan</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SLIDE 2: MINUMAN (Tersembunyi awalnya lewat class="hidden") -->
+        <div id="slide-minuman" class="menu-grid hidden">
+
+            <div class="menu-card">
+                <img src="images/Blood Moon Hibiscus.jpg" alt="Blood Moon Hibiscus" class="menu-img">
+                <span class="tag">CRIMSON ELIXIR</span>
+                <h3>Blood Moon Hibiscus</h3>
+                <p>Mocktail merah darah dingin dengan ekstrak bunga telang, jeruk nipis, dan kabut es kering.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 35.000</span>
+                    <button onclick="tambahKeKeranjang('Blood Moon Hibiscus', 35000)">+ Pesan</button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/Velvet Night Espresso.jpg" alt="Velvet Night Espresso" class="menu-img">
+                <span class="tag">DARK BREW</span>
+                <h3>Velvet Night Espresso</h3>
+                <p>Kopi hitam pekat cold-drip dengan sirup vanilla arang dan krim dingin di atasnya.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 32.000</span>
+                    <button onclick="tambahKeKeranjang('Velvet Night Espresso', 32000)">+ Pesan</button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/Phantom Sake Tonic.jpg" alt="Phantom Sake Tonic" class="menu-img">
+                <span class="tag">ASTRAL SIP</span>
+                <h3>Phantom Sake Tonic</h3>
+                <p>Minuman soda bening beraroma yuzu Jepang dan rosemary bakar yang menyegarkan jiwa.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 40.000</span>
+                    <button onclick="tambahKeKeranjang('Phantom Sake Tonic', 40000)">+ Pesan</button>
+                </div>
+            </div>
+
+        </div>
+
+          <!-- SLIDE 3: DESSERT (Tersembunyi awalnya lewat class="hidden") -->
+        <div id="slide-dessert" class="menu-grid hidden">
+
+            <div class="menu-card">
+                <img src="images/Brownie a lava.jpg" alt="Brownie a lava" class="menu-img">
+                <span class="tag">BLACK DEATH</span>
+                <h3>Brownie a lava</h3>
+                <p>Makanan manis dibuat dengan penuh cinta dan sedikit kegelapan didalamnya.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 55.000</span>
+                    <button onclick="tambahKeKeranjang('Brownie a lava', 55000)">+ Pesan</button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/Chocolate Almond Croissants.jpg" alt="Chocolate Almond Croissants" class="menu-img">
+                <span class="tag">SOFT AS KINDNESS</span>
+                <h3>Chocolate Almond Croissants</h3>
+                <p>Roti panas dengan lelehan coklat manis dalam balutan kehangatan seperti kematian.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 47.000</span>
+                    <button onclick="tambahKeKeranjang('Chocolate Almond Croissants', 47000)">+ Pesan</button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="images/Panna cotta al caramello.jpg" alt="Panna cotta al caramello" class="menu-img">
+                <span class="tag">MIDNIGHT BOLOGNA</span>
+                <h3>Panna cotta al caramello</h3>
+                <p>Your Italian cuisine with a little bit of grass.</p>
+                <div class="card-footer">
+                    <span class="price">Rp 70.000</span>
+                    <button onclick="tambahKeKeranjang('Panna Cotta al caramello', 70000)">+ Pesan</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tombol Next/Prev di Bawah Kartu juga -->
+        <div class="bottom-slide-nav">
+            <button id="btn-next-bottom" class="btn-outline" onclick="toggleSlide()">
+                Geser ke Menu Minuman →
+            </button>
+        </div>
+    </section>
+
+    <!-- Checkout Box (Glossy Glass) -->
+    <section id="checkout">
+        <div class="checkout-box">
+            <h2>VIP TABLE CHECKOUT</h2>
+              <div class="vip-input-group">
+                <input type="text" id="vip-name" placeholder="Nama Tamu / Nomor Meja (cth: Meja 04 - El)">
+            </div>
+
+            <ul id="cart-list">
+                <li class="empty-msg">Belum ada hidangan di mejamu...</li>
+            </ul>
+            <div class="checkout-total">
+                Total Tagihan: <span>Rp <span id="checkout-total-text">0</span></span>
+            </div>
+            <div class="checkout-actions">
+                <button class="btn-reset" onclick="resetKeranjang()">Kosongkan</button>
+                <button class="btn-crimson" onclick="kirimPesanan()">Kirim ke Dapur Gaib</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 NOCTURNE Midnight Bistro — Gerbang Dimensi IV • Developed by Raffael.</p>
+    </footer>
+
+    <!-- JavaScript Interaktif -->
+   <script src="script.js"></script>
+
+
+</body>
+</html>
